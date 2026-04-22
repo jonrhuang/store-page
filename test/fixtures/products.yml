@@ -1,0 +1,6 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# test/fixtures/products.yml
+tshirt:
+  name: T-Shirt
+  inventory_count: 15

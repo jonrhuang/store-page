@@ -1,0 +1,28 @@
+<%# app/views/products/index.html.erb %>
+<h1><%= t ".title" %></h1>
+<%# <h1>Products</h1> %>
+
+  <%= link_to "New product", new_product_path if authenticated? %>
+
+  <div id="products" class="product-grid">
+    <% @products.each do |product| %>
+      <article class="product-card">
+        <% if product.featured_image.attached? %>
+          <%= link_to product_path(product), class: "product-card-image-link" do %>
+            <%= image_tag product.featured_image, class: "product-card-image", alt: product.name %>
+          <% end %>
+        <% else %>
+          <%= link_to product_path(product), class: "product-card-image-link" do %>
+            <div class="product-card-image product-card-image-placeholder product-image-placeholder">No image</div>
+          <% end %>
+        <% end %>
+
+        <h2 class="product-card-name"><%= product.name %></h2>
+
+      <div class="product-card-actions">
+        <%= link_to "View", product_path(product), class: "button button-secondary" %>
+        <%= button_to "Add to cart", add_to_cart_product_path(product), method: :post, class: "button button-primary", disabled: product.inventory_count.zero? %>
+      </div>
+    </article>
+  <% end %>
+</div>

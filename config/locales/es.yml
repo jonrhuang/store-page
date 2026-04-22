@@ -1,0 +1,6 @@
+# config/locals/es.yml
+es:
+  greetings: "Hola muchacho"
+  products:
+    index:
+      title: "Productos"

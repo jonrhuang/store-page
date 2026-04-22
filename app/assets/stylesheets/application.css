@@ -1,0 +1,85 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+@import "cart.css";
+@import "products.css";
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1rem;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875em;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1rem;
+}
+
+.site-nav-right {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.site-nav a {
+  display: inline-block;
+}
+
+.site-nav-left form {
+  margin: 0;
+}
+
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.alert,
+.error {
+  color: red;
+}
+
+.notice {
+  color: green;
+}
+
+.button {
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: #f7f7f7;
+}
+
+.button-primary {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+.button[disabled] {
+  background: #ddd;
+  border-color: #ddd;
+  color: #666;
+  cursor: not-allowed;
+}

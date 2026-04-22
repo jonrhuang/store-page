@@ -1,0 +1,25 @@
+<%# app/views/products/show.html.erb %>
+<p>
+  <%= link_to "Back", products_path %>
+</p>
+
+<section class="product-detail">
+  <% if @product.featured_image.attached? %>
+    <%= image_tag @product.featured_image, class: "product-detail-image", alt: @product.name %>
+  <% else %>
+    <div class="product-detail-image product-detail-image-placeholder product-image-placeholder">No image</div>
+  <% end %>
+
+  <section class="product-detail-info">
+    <% cache @product do %>
+      <h1><%= @product.name %></h1>
+      <%= @product.description %>
+    <% end %>
+    <%= render "inventory", product: @product %>
+
+    <% if authenticated? %>
+      <%= link_to "Edit", edit_product_path(@product) %>
+      <%= button_to "Destroy", @product, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
+  </section>
+</section>

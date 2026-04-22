@@ -1,0 +1,49 @@
+<h1>Your Cart</h1>
+
+<% if @cart_items.empty? %>
+  <section class="cart-empty-state">
+    <p>Your cart is empty.</p>
+    <p><%= button_to "Continue shopping", products_path, method: :get, class: "button button-secondary" %></p>
+  </section>
+<% else %>
+  <p class="cart-total-items">Total items: <strong><%= @cart_total_items %></strong></p>
+
+  <section class="cart-items">
+    <% @cart_items.each do |item| %>
+      <% product = item[:product] %>
+      <article class="cart-item-row">
+        <div class="cart-item-image-wrap">
+          <% if product.featured_image.attached? %>
+            <%= image_tag product.featured_image, class: "cart-item-image", alt: product.name %>
+          <% else %>
+            <div class="cart-item-image cart-item-image-placeholder">No image</div>
+          <% end %>
+        </div>
+
+        <div class="cart-item-name-wrap">
+          <%= link_to product.name, product_path(product), class: "cart-item-name" %>
+        </div>
+
+        <div class="cart-item-quantity-wrap">
+          <%= form_with url: item_cart_path(product.id), method: :patch, class: "cart-quantity-form" do %>
+            <label for="quantity_<%= product.id %>">Qty</label>
+            <%= number_field_tag :quantity, item[:quantity], min: 0, id: "quantity_#{product.id}", class: "cart-quantity-input" %>
+            <%= submit_tag "Update", class: "button button-secondary" %>
+          <% end %>
+        </div>
+
+        <div class="cart-item-remove-wrap">
+          <%= button_to "Remove", item_cart_path(product.id), method: :delete, class: "button" %>
+        </div>
+      </article>
+    <% end %>
+  </section>
+
+  <div class="cart-actions">
+    <div class="cart-actions-left">
+      <%= button_to "Continue shopping", products_path, method: :get, class: "button button-secondary" %>
+      <%= button_to "Clear cart", clear_cart_path, method: :delete, data: { turbo_confirm: "Clear cart?" }, class: "button button-secondary" %>
+    </div>
+    <%= button_to "Checkout", "#", method: :get, class: "button button-secondary" %>
+  </div>
+<% end %>
